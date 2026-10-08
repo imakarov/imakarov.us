@@ -41,22 +41,23 @@ const accent = "oklch(0.72 0.16 250)";
 const product = window.SITE.independent.find(p => p.id === "swipescan");
 
 const Page = () => (
-  <ProductPage product={product} accent={accent} site="https://apps.apple.com/us/app/swipescan-capture-text/id6742683450">
+  <ProductPage product={product} accent={accent} site="https://swipescan.app/">
     <ProdSection num="01" title="What it is" accent={accent}>
       <p style={{ fontSize: 17, lineHeight: 1.6, color: "#B4B4B4", maxWidth: 720, margin: 0 }}>
-        SwipeScan is a Tinder-style document scanner for iOS. Capture
-        a stack of documents, then swipe through them to keep, delete, or
-        re-scan — review faster than any traditional scanner app.
+        SwipeScan pulls the exact number off a screen, a label or a photo.
+        Swipe a finger over the line you need — only that stroke is read,
+        and the result lands on the clipboard. iPhone and Android, plus free
+        browser tools that verify IMEI, VIN and IBAN check digits.
       </p>
     </ProdSection>
 
     <ProdSection num="02" title="Key features" accent={accent}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 16 }}>
         {[
-          ["Swipe to triage", "Right keeps, left deletes, up rescans. Burn through a pile in seconds."],
-          ["AI auto-crop", "Edge detection + perspective correction in real time."],
-          ["Smart bundles", "Group related scans into a single PDF automatically."],
-          ["iCloud sync", "Everything synced, available everywhere, encrypted at rest."],
+          ["Swipe to select", "Drag over a line like a highlighter; adjustable brush and eraser. The rest of the image is ignored."],
+          ["On-device recognition", "Google ML Kit on the phone — no server round trip for the scan."],
+          ["Number Mode", "Digits only, cleaned up for phone numbers, serials and meter readings (paid)."],
+          ["Straight to the clipboard", "No copy button: paste into a dialler, a spreadsheet or a bank form."],
         ].map(([h, d]) => (
           <div key={h} style={{
             padding: 24, borderRadius: 10,
@@ -71,9 +72,10 @@ const Page = () => (
 
     <ProdSection num="03" title="Why it exists" accent={accent}>
       <p style={{ fontSize: 16, lineHeight: 1.65, color: "#B4B4B4", maxWidth: 720, margin: 0 }}>
-        Most scanner apps treat documents like files. SwipeScan treats them
-        like photos — bulk capture, then triage. The interaction is faster
-        because it matches how people actually use their phones.
+        Whole-page OCR is fine for sentences and bad at long numbers: one
+        misread digit and an IMEI or IBAN is useless. SwipeScan reads only
+        what you point at, and the web tools recompute the check digit so a
+        misread shows up before you paste it somewhere that matters.
       </p>
     </ProdSection>
 
@@ -82,10 +84,10 @@ const Page = () => (
         display: "grid", gridTemplateColumns: "140px 1fr", gap: "12px 24px",
         fontSize: 13, color: "#B4B4B4",
       }}>
-        <span style={{ color: "#525252" }}>platform</span><span>iOS 17+</span>
-        <span style={{ color: "#525252" }}>status</span><span style={{ color: accent }}>● Live on the App Store</span>
-        <span style={{ color: "#525252" }}>roadmap</span><span>v2 — multi-device review, OCR search</span>
-        <span style={{ color: "#525252" }}>website</span><span>imakarov.us/swipescan</span>
+        <span style={{ color: "#525252" }}>platform</span><span>iOS 15.5+ · Android</span>
+        <span style={{ color: "#525252" }}>status</span><span style={{ color: accent }}>● Live on the App Store and Google Play</span>
+        <span style={{ color: "#525252" }}>roadmap</span><span>more check-digit formats in the web tools</span>
+        <span style={{ color: "#525252" }}>website</span><span>swipescan.app</span>
       </div>
     </ProdSection>
   </ProductPage>
